@@ -11,6 +11,10 @@ interface SeoProps {
   canonicalPath?: string;
   keywords?: string[];
   image?: string;
+  imageAlt?: string;
+  imageWidth?: number;
+  imageHeight?: number;
+  type?: 'website' | 'product';
   noindex?: boolean;
   breadcrumbs?: BreadcrumbItem[];
   structuredData?: Record<string, unknown>[];
@@ -18,7 +22,7 @@ interface SeoProps {
 }
 
 const siteUrl = (import.meta.env.VITE_SITE_URL || 'https://valyriancrown.com').replace(/\/+$/, '');
-const defaultImage = `${siteUrl}/images/brand/logo-dark.png`;
+const defaultImage = `${siteUrl}/images/brand/og-cover.jpg`;
 
 export const getSeoSiteUrl = () => siteUrl;
 
@@ -33,6 +37,14 @@ const setMeta = (attribute: 'name' | 'property', key: string, content: string) =
   if (!existing) document.head.appendChild(meta);
 };
 
+const setOptionalMeta = (key: string, content?: string) => {
+  if (!content) {
+    document.head.querySelector(`meta[property="${key}"]`)?.remove();
+    return;
+  }
+  setMeta('property', key, content);
+};
+
 const normalizePath = (path: string) => {
   const normalized = `/${path}`.replace(/\/{2,}/g, '/').replace(/\/+$/, '');
   return normalized || '/';
@@ -44,6 +56,10 @@ export const Seo: React.FC<SeoProps> = ({
   canonicalPath,
   keywords = [],
   image = defaultImage,
+  imageAlt = title,
+  imageWidth = image === defaultImage ? 1200 : undefined,
+  imageHeight = image === defaultImage ? 630 : undefined,
+  type = 'website',
   noindex = false,
   breadcrumbs,
   structuredData = [],
@@ -52,6 +68,7 @@ export const Seo: React.FC<SeoProps> = ({
   const path = normalizePath(canonicalPath || window.location.pathname);
   const canonicalUrl = `${siteUrl}${path}`;
   const imageUrl = image.startsWith('http') ? image : `${siteUrl}${image.startsWith('/') ? '' : '/'}${image}`;
+  const keywordContent = keywords.join(', ');
   const graph: Record<string, unknown>[] = [
     {
       '@type': 'WebPage',
@@ -100,14 +117,17 @@ export const Seo: React.FC<SeoProps> = ({
   useEffect(() => {
     document.title = title;
     setMeta('name', 'description', description);
-    setMeta('name', 'keywords', keywords.join(', '));
+    setMeta('name', 'keywords', keywordContent);
     setMeta('name', 'robots', noindex ? 'noindex,follow' : 'index,follow');
-    setMeta('property', 'og:type', 'website');
+    setMeta('property', 'og:type', type);
     setMeta('property', 'og:site_name', 'ValyrianCrown');
     setMeta('property', 'og:title', title);
     setMeta('property', 'og:description', description);
     setMeta('property', 'og:url', canonicalUrl);
     setMeta('property', 'og:image', imageUrl);
+    setMeta('property', 'og:image:alt', imageAlt);
+    setOptionalMeta('og:image:width', imageWidth?.toString());
+    setOptionalMeta('og:image:height', imageHeight?.toString());
     setMeta('name', 'twitter:card', 'summary_large_image');
     setMeta('name', 'twitter:title', title);
     setMeta('name', 'twitter:description', description);
@@ -129,7 +149,7 @@ export const Seo: React.FC<SeoProps> = ({
       document.head.appendChild(schema);
     }
     schema.textContent = jsonLd;
-  }, [title, description, keywords, noindex, canonicalUrl, imageUrl, jsonLd]);
+  }, [title, description, keywordContent, type, noindex, canonicalUrl, imageUrl, imageAlt, imageWidth, imageHeight, jsonLd]);
 
   return null;
 };

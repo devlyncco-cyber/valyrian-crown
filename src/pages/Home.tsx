@@ -57,7 +57,7 @@ export const Home: React.FC = () => {
   return (
     <>
       <Seo
-        title="Premium Fashion Caps in Ghana | ValyrianCrown"
+        title="Shop Premium Fashion Caps in Ghana | ValyrianCrown"
         description="Shop curated fashion caps in Ghana from ValyrianCrown. Discover distinctive streetwear, everyday styles and direct WhatsApp ordering with delivery across Ghana."
         keywords={['caps in Ghana', 'fashion caps Ghana', 'streetwear caps', 'premium headwear', 'baseball caps Ghana']}
         includeSiteSchema
@@ -141,7 +141,11 @@ export const Home: React.FC = () => {
             <div className="aspect-[4/5] bg-[#F5F5F3] overflow-hidden">
               <img
                 src="/images/products/cap-7.jpg"
-                alt="ValyrianCrown Campaign Editorial"
+                alt="Grey pinstripe varsity cap from the ValyrianCrown collection"
+                width="800"
+                height="800"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover"
               />
             </div>
@@ -251,6 +255,10 @@ export const Home: React.FC = () => {
               <img
                 src={item.img}
                 alt={item.name}
+                width="800"
+                height="800"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover transition-opacity duration-300 group-hover:opacity-90"
               />
             </a>

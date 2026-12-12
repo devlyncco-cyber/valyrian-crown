@@ -161,6 +161,8 @@ export const ProductDetails: React.FC = () => {
       canonicalPath={`/product/${encodeURIComponent(product.slug)}`}
       keywords={[product.name, `${product.name} Ghana`, 'fashion caps Ghana', 'ValyrianCrown']}
       image={product.images?.find((img) => img.is_primary)?.image_url || product.images?.[0]?.image_url || '/images/brand/logo-dark.png'}
+      imageAlt={product.name}
+      type="product"
       breadcrumbs={[
         { name: 'Home', url: '/' },
         { name: 'Shop Caps', url: '/shop' },

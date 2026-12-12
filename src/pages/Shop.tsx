@@ -78,7 +78,7 @@ export const Shop: React.FC = () => {
   return (
     <>
     <Seo
-      title="Shop Fashion Caps in Ghana | ValyrianCrown"
+      title="Shop Streetwear Caps Online in Ghana | ValyrianCrown"
       description="Browse ValyrianCrown's curated collection of fashion and streetwear caps in Ghana. Explore distinctive designs and order directly through WhatsApp."
       keywords={['shop caps Ghana', 'fashion caps online Ghana', 'streetwear caps Ghana', 'ValyrianCrown collection']}
       noindex={searchParams.size > 0}

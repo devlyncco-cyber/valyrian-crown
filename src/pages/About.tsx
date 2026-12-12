@@ -8,7 +8,7 @@ export const About: React.FC = () => {
   return (
     <>
     <Seo
-      title="About ValyrianCrown | Ghana Fashion Headwear"
+      title="Our Story: ValyrianCrown | Fashion Headwear in Ghana"
       description="Learn about ValyrianCrown, a Ghana-focused fashion headwear brand curating distinctive caps that bring together everyday comfort, individuality and streetwear style."
       keywords={['ValyrianCrown story', 'Ghana fashion headwear', 'Ghana streetwear brand', 'curated caps Ghana']}
       breadcrumbs={[

@@ -71,8 +71,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView }
         <img
           src={isHovered && secondaryImage ? secondaryImage : primaryImage}
           alt={product.name}
+          width="800"
+          height="800"
           className="w-full h-full object-cover transition-opacity duration-300 group-hover:opacity-95"
           loading="lazy"
+          decoding="async"
         />
 
         {/* Minimal Badge Overlay */}

@@ -36,12 +36,48 @@ export const AppRoutes: React.FC = () => {
       </Route>
 
       {/* Admin Authentication & Setup */}
-      <Route path="/admin/login" element={<><Seo title="Administrator Sign In | ValyrianCrown" description="Administrator sign-in for the ValyrianCrown store management portal." noindex /><AdminLogin /></>} />
-      <Route path="/admin/signup" element={<><Seo title="Administrator Registration | ValyrianCrown" description="Administrator registration for the ValyrianCrown store management portal." noindex /><AdminSignup /></>} />
+      <Route
+        path="/admin/login"
+        element={
+          <>
+            <Seo
+              title="Administrator Sign In | ValyrianCrown"
+              description="Administrator sign-in for the ValyrianCrown store management portal."
+              noindex
+            />
+            <AdminLogin />
+          </>
+        }
+      />
+      <Route
+        path="/admin/signup"
+        element={
+          <>
+            <Seo
+              title="Administrator Registration | ValyrianCrown"
+              description="Administrator registration for the ValyrianCrown store management portal."
+              noindex
+            />
+            <AdminSignup />
+          </>
+        }
+      />
       <Route path="/admin/setup" element={<Navigate to="/admin/signup" replace />} />
 
       {/* Protected Administrator Dashboard */}
-      <Route path="/admin" element={<><Seo title="Store Administration | ValyrianCrown" description="Private ValyrianCrown store administration area." noindex /><AdminLayout /></>}>
+      <Route
+        path="/admin"
+        element={
+          <>
+            <Seo
+              title="Store Administration | ValyrianCrown"
+              description="Private ValyrianCrown store administration area."
+              noindex
+            />
+            <AdminLayout />
+          </>
+        }
+      >
         <Route index element={<Navigate to="/admin/dashboard" replace />} />
         <Route path="dashboard" element={<AdminDashboard />} />
         <Route path="products" element={<Products />} />

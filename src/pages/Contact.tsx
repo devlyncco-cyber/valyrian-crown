@@ -54,7 +54,7 @@ export const Contact: React.FC = () => {
   return (
     <>
     <Seo
-      title="Contact ValyrianCrown | Cap Orders in Ghana"
+      title="Contact ValyrianCrown | WhatsApp Orders in Ghana"
       description="Contact ValyrianCrown about cap availability, styling and delivery across Ghana. Call, message the team on WhatsApp, or send an online inquiry."
       keywords={['contact ValyrianCrown', 'cap orders Ghana', 'WhatsApp cap orders', 'cap delivery Ghana']}
       breadcrumbs={[
