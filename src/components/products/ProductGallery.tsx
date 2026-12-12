@@ -43,8 +43,11 @@ export const ProductGallery: React.FC<ProductGalleryProps> = ({ images, productN
               <img
                 src={img.image_url}
                 alt={img.alt_text || `${productName} thumbnail ${idx + 1}`}
+                width="80"
+                height="80"
                 className="w-full h-full object-cover"
                 loading="lazy"
+                decoding="async"
               />
             </button>
           ))}
@@ -57,6 +60,11 @@ export const ProductGallery: React.FC<ProductGalleryProps> = ({ images, productN
           <img
             src={currentImage.image_url}
             alt={currentImage.alt_text || productName}
+            width="800"
+            height="800"
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
             className="absolute inset-0 w-full h-full object-contain p-6 transition-transform duration-500 group-hover:scale-105 cursor-zoom-in"
             onClick={() => setIsZoomOpen(true)}
           />

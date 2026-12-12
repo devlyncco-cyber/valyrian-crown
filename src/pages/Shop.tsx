@@ -7,6 +7,7 @@ import { categoryService } from '@/services/categories/categoryService';
 import { ProductGrid } from '@/components/products/ProductGrid';
 import { QuickViewModal } from '@/components/products/QuickViewModal';
 import { useStoreSettings } from '@/contexts/SettingsContext';
+import { Seo } from '@/components/seo/Seo';
 
 export const Shop: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -75,6 +76,17 @@ export const Shop: React.FC = () => {
   const hasActiveFilters = Boolean(searchParam || (categoryParam && categoryParam !== 'all') || sortParam !== 'newest');
 
   return (
+    <>
+    <Seo
+      title="Shop Fashion Caps in Ghana | ValyrianCrown"
+      description="Browse ValyrianCrown's curated collection of fashion and streetwear caps in Ghana. Explore distinctive designs and order directly through WhatsApp."
+      keywords={['shop caps Ghana', 'fashion caps online Ghana', 'streetwear caps Ghana', 'ValyrianCrown collection']}
+      noindex={searchParams.size > 0}
+      breadcrumbs={[
+        { name: 'Home', url: '/' },
+        { name: 'Shop Caps', url: '/shop' },
+      ]}
+    />
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-10">
       {/* Editorial Page Header */}
       <div className="border-b border-[#EAEAEA] pb-6 flex flex-col sm:flex-row sm:items-baseline justify-between gap-4">
@@ -179,5 +191,6 @@ export const Shop: React.FC = () => {
         onClose={() => setQuickViewProduct(null)}
       />
     </div>
+    </>
   );
 };

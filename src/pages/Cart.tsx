@@ -21,6 +21,7 @@ import { useStoreSettings } from '@/contexts/SettingsContext';
 import { whatsappService } from '@/services/whatsapp/whatsappService';
 import { CustomerDetails } from '@/types';
 import { toast } from 'sonner';
+import { Seo } from '@/components/seo/Seo';
 
 const STORAGE_KEY = 'valyrian_customer_info';
 
@@ -119,6 +120,12 @@ export const Cart: React.FC = () => {
 
   if (items.length === 0) {
     return (
+      <>
+      <Seo
+        title="Shopping Bag | ValyrianCrown"
+        description="Review your ValyrianCrown cap selections before completing your order through WhatsApp."
+        noindex
+      />
       <div className="max-w-4xl mx-auto px-4 py-24 text-center">
         <div className="w-16 h-16 rounded-full bg-[#F5F5F3] border border-[#EAEAEA] flex items-center justify-center mx-auto mb-6 text-[#777777]">
           <ShoppingBag className="w-8 h-8" />
@@ -137,10 +144,17 @@ export const Cart: React.FC = () => {
           <ArrowRight className="w-3.5 h-3.5" />
         </Link>
       </div>
+      </>
     );
   }
 
   return (
+    <>
+    <Seo
+      title="Shopping Bag | ValyrianCrown"
+      description="Review your ValyrianCrown cap selections before completing your order through WhatsApp."
+      noindex
+    />
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-12">
       {/* Header */}
       <div className="border-b border-[#EAEAEA] pb-6 flex flex-col sm:flex-row sm:items-baseline justify-between gap-4">
@@ -388,5 +402,6 @@ export const Cart: React.FC = () => {
         </div>
       </div>
     </div>
+    </>
   );
 };

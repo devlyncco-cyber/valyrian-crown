@@ -6,6 +6,7 @@ import { productService } from '@/services/products/productService';
 import { ProductGrid } from '@/components/products/ProductGrid';
 import { QuickViewModal } from '@/components/products/QuickViewModal';
 import { useStoreSettings } from '@/contexts/SettingsContext';
+import { Seo } from '@/components/seo/Seo';
 
 export const Home: React.FC = () => {
   const { settings } = useStoreSettings();
@@ -54,7 +55,14 @@ export const Home: React.FC = () => {
   ];
 
   return (
-    <div className="space-y-24 sm:space-y-36 pb-20">
+    <>
+      <Seo
+        title="Premium Fashion Caps in Ghana | ValyrianCrown"
+        description="Shop curated fashion caps in Ghana from ValyrianCrown. Discover distinctive streetwear, everyday styles and direct WhatsApp ordering with delivery across Ghana."
+        keywords={['caps in Ghana', 'fashion caps Ghana', 'streetwear caps', 'premium headwear', 'baseball caps Ghana']}
+        includeSiteSchema
+      />
+      <div className="space-y-24 sm:space-y-36 pb-20">
       {/* 1. MINIMALIST EDITORIAL HERO SECTION */}
       <section className="border-b border-[#EAEAEA] bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28">
@@ -88,7 +96,11 @@ export const Home: React.FC = () => {
               <div className="aspect-[4/5] sm:aspect-square w-full bg-[#F5F5F3] overflow-hidden flex items-center justify-center">
                 <img
                   src="/images/products/cap-1.jpg"
-                  alt="ValyrianCrown Signature Editorial Cap"
+                  alt="Pastel pink embroidered ValyrianCrown cap"
+                  width="800"
+                  height="800"
+                  fetchPriority="high"
+                  decoding="async"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -252,6 +264,7 @@ export const Home: React.FC = () => {
         isOpen={Boolean(quickViewProduct)}
         onClose={() => setQuickViewProduct(null)}
       />
-    </div>
+      </div>
+    </>
   );
 };

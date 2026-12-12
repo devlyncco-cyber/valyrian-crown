@@ -20,6 +20,7 @@ import { ProductForm } from '@/pages/admin/ProductForm';
 import { Categories } from '@/pages/admin/Categories';
 import { Admins } from '@/pages/admin/Admins';
 import { Settings } from '@/pages/admin/Settings';
+import { Seo } from '@/components/seo/Seo';
 
 export const AppRoutes: React.FC = () => {
   return (
@@ -35,12 +36,12 @@ export const AppRoutes: React.FC = () => {
       </Route>
 
       {/* Admin Authentication & Setup */}
-      <Route path="/admin/login" element={<AdminLogin />} />
-      <Route path="/admin/signup" element={<AdminSignup />} />
+      <Route path="/admin/login" element={<><Seo title="Administrator Sign In | ValyrianCrown" description="Administrator sign-in for the ValyrianCrown store management portal." noindex /><AdminLogin /></>} />
+      <Route path="/admin/signup" element={<><Seo title="Administrator Registration | ValyrianCrown" description="Administrator registration for the ValyrianCrown store management portal." noindex /><AdminSignup /></>} />
       <Route path="/admin/setup" element={<Navigate to="/admin/signup" replace />} />
 
       {/* Protected Administrator Dashboard */}
-      <Route path="/admin" element={<AdminLayout />}>
+      <Route path="/admin" element={<><Seo title="Store Administration | ValyrianCrown" description="Private ValyrianCrown store administration area." noindex /><AdminLayout /></>}>
         <Route index element={<Navigate to="/admin/dashboard" replace />} />
         <Route path="dashboard" element={<AdminDashboard />} />
         <Route path="products" element={<Products />} />

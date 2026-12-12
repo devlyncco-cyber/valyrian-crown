@@ -20,6 +20,7 @@ import { useCartStore } from '@/store/cartStore';
 import { useStoreSettings } from '@/contexts/SettingsContext';
 import { CustomerCheckoutModal } from '@/components/cart/CustomerCheckoutModal';
 import { toast } from 'sonner';
+import { getSeoSiteUrl, Seo } from '@/components/seo/Seo';
 
 export const ProductDetails: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -44,9 +45,9 @@ export const ProductDetails: React.FC = () => {
       setIsLoading(true);
       try {
         const found = await productService.getProductBySlug(slug);
-        if (!found) {
+        if (!found || !found.is_published) {
           const byId = await productService.getProductById(slug);
-          if (byId) {
+          if (byId?.is_published) {
             setProduct(byId);
             initSelections(byId);
             loadRelated(byId.category_id, byId.id);
@@ -153,6 +154,37 @@ export const ProductDetails: React.FC = () => {
   ];
 
   return (
+    <>
+    <Seo
+      title={`${product.name} | ValyrianCrown Ghana`}
+      description={(product.short_description || product.description || `Shop ${product.name} from ValyrianCrown, with delivery across Ghana.`).slice(0, 160)}
+      canonicalPath={`/product/${encodeURIComponent(product.slug)}`}
+      keywords={[product.name, `${product.name} Ghana`, 'fashion caps Ghana', 'ValyrianCrown']}
+      image={product.images?.find((img) => img.is_primary)?.image_url || product.images?.[0]?.image_url || '/images/brand/logo-dark.png'}
+      breadcrumbs={[
+        { name: 'Home', url: '/' },
+        { name: 'Shop Caps', url: '/shop' },
+        { name: product.name, url: `/product/${encodeURIComponent(product.slug)}` },
+      ]}
+      structuredData={[
+        {
+          '@type': 'Product',
+          name: product.name,
+          description: product.short_description || product.description || product.name,
+          image: (product.images || []).map((img) => img.image_url.startsWith('http') ? img.image_url : `${getSeoSiteUrl()}${img.image_url}`),
+          category: product.category?.name,
+          brand: { '@type': 'Brand', name: 'ValyrianCrown' },
+          url: `${getSeoSiteUrl()}/product/${encodeURIComponent(product.slug)}`,
+          offers: {
+            '@type': 'Offer',
+            priceCurrency: settings.currency_code,
+            price: effectivePrice.toFixed(2),
+            availability: `https://schema.org/${product.availability_status === 'out_of_stock' ? 'OutOfStock' : product.availability_status === 'pre_order' ? 'PreOrder' : 'InStock'}`,
+            url: `${getSeoSiteUrl()}/product/${encodeURIComponent(product.slug)}`,
+          },
+        },
+      ]}
+    />
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-16">
       {/* Back button */}
       <div>
@@ -395,5 +427,6 @@ export const ProductDetails: React.FC = () => {
         </section>
       )}
     </div>
+    </>
   );
 };

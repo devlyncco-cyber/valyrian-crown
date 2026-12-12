@@ -2,22 +2,98 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://valyriancrown.com/</loc>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
   </url>
   <url>
     <loc>https://valyriancrown.com/shop</loc>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://valyriancrown.com/about</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://valyriancrown.com/contact</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://valyriancrown.com/product/botanical-palm-leaf-stone-cap</loc>
+    <lastmod>2026-11-16T10:14:48.416Z</lastmod>
+  </url>
+  <url>
+    <loc>https://valyriancrown.com/product/corduroy-ivory-odin-cap</loc>
+    <lastmod>2026-11-16T10:14:48.416Z</lastmod>
+  </url>
+  <url>
+    <loc>https://valyriancrown.com/product/court-trim-athletic-cap</loc>
+    <lastmod>2026-11-16T10:14:48.416Z</lastmod>
+  </url>
+  <url>
+    <loc>https://valyriancrown.com/product/emis-high-contrast-typography-cap</loc>
+    <lastmod>2026-11-16T10:14:48.416Z</lastmod>
+  </url>
+  <url>
+    <loc>https://valyriancrown.com/product/heritage-bear-diamond-patch-cap</loc>
+    <lastmod>2026-11-16T10:14:48.416Z</lastmod>
+  </url>
+  <url>
+    <loc>https://valyriancrown.com/product/kairui-minimalist-technical-cap</loc>
+    <lastmod>2026-11-16T10:14:48.416Z</lastmod>
+  </url>
+  <url>
+    <loc>https://valyriancrown.com/product/linear-contour-swoosh-cap</loc>
+    <lastmod>2026-11-16T10:14:48.416Z</lastmod>
+  </url>
+  <url>
+    <loc>https://valyriancrown.com/product/mineral-washed-distressed-acid-cap</loc>
+    <lastmod>2026-11-16T10:14:48.416Z</lastmod>
+  </url>
+  <url>
+    <loc>https://valyriancrown.com/product/neon-pop-monochrome-cap</loc>
+    <lastmod>2026-11-16T10:14:48.416Z</lastmod>
+  </url>
+  <url>
+    <loc>https://valyriancrown.com/product/nyc-metallic-gold-embroidered-cap</loc>
+    <lastmod>2026-11-16T10:14:48.416Z</lastmod>
+  </url>
+  <url>
+    <loc>https://valyriancrown.com/product/persecole-retro-script-3d-cap</loc>
+    <lastmod>2026-11-16T10:14:48.416Z</lastmod>
+  </url>
+  <url>
+    <loc>https://valyriancrown.com/product/signature-structured-burgundy-cap</loc>
+    <lastmod>2026-11-16T10:14:48.416Z</lastmod>
+  </url>
+  <url>
+    <loc>https://valyriancrown.com/product/street-art-canine-line-cap</loc>
+    <lastmod>2026-11-16T10:14:48.416Z</lastmod>
+  </url>
+  <url>
+    <loc>https://valyriancrown.com/product/studio-geometric-10-cap</loc>
+    <lastmod>2026-11-16T10:14:48.416Z</lastmod>
+  </url>
+  <url>
+    <loc>https://valyriancrown.com/product/swagga-kangaroo-badge-cap</loc>
+    <lastmod>2026-11-16T10:14:48.416Z</lastmod>
+  </url>
+  <url>
+    <loc>https://valyriancrown.com/product/tonal-blush-rose-minimalist-cap</loc>
+    <lastmod>2026-11-16T10:14:48.416Z</lastmod>
+  </url>
+  <url>
+    <loc>https://valyriancrown.com/product/unwound-cafe-vintage-seal-cap</loc>
+    <lastmod>2026-11-16T10:14:48.416Z</lastmod>
+  </url>
+  <url>
+    <loc>https://valyriancrown.com/product/varsity-green-n-breathable-trucker-cap</loc>
+    <lastmod>2026-11-16T10:14:48.416Z</lastmod>
+  </url>
+  <url>
+    <loc>https://valyriancrown.com/product/vintage-pinstripe-varsity-a-cap</loc>
+    <lastmod>2026-11-16T10:14:48.416Z</lastmod>
+  </url>
+  <url>
+    <loc>https://valyriancrown.com/product/washed-slate-mad-oval-cap</loc>
+    <lastmod>2026-11-16T10:14:48.416Z</lastmod>
+  </url>
+  <url>
+    <loc>https://valyriancrown.com/product/you-smiley-embroidered-dad-cap</loc>
+    <lastmod>2026-12-12T18:36:02.762Z</lastmod>
   </url>
 </urlset>

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Phone, MessageSquare, Instagram, Send, MapPin } from 'lucide-react';
 import { useStoreSettings } from '@/contexts/SettingsContext';
 import { toast } from 'sonner';
+import { Seo } from '@/components/seo/Seo';
 
 export const Contact: React.FC = () => {
   const { settings } = useStoreSettings();
@@ -51,6 +52,16 @@ export const Contact: React.FC = () => {
   };
 
   return (
+    <>
+    <Seo
+      title="Contact ValyrianCrown | Cap Orders in Ghana"
+      description="Contact ValyrianCrown about cap availability, styling and delivery across Ghana. Call, message the team on WhatsApp, or send an online inquiry."
+      keywords={['contact ValyrianCrown', 'cap orders Ghana', 'WhatsApp cap orders', 'cap delivery Ghana']}
+      breadcrumbs={[
+        { name: 'Home', url: '/' },
+        { name: 'Contact', url: '/contact' },
+      ]}
+    />
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20 space-y-14">
       {/* Header */}
       <div className="text-center max-w-xl mx-auto space-y-2">
@@ -251,5 +262,6 @@ export const Contact: React.FC = () => {
         </div>
       </div>
     </div>
+    </>
   );
 };

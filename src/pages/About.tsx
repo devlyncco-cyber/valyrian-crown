@@ -2,9 +2,20 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { Logo } from '@/components/common/Logo';
+import { Seo } from '@/components/seo/Seo';
 
 export const About: React.FC = () => {
   return (
+    <>
+    <Seo
+      title="About ValyrianCrown | Ghana Fashion Headwear"
+      description="Learn about ValyrianCrown, a Ghana-focused fashion headwear brand curating distinctive caps that bring together everyday comfort, individuality and streetwear style."
+      keywords={['ValyrianCrown story', 'Ghana fashion headwear', 'Ghana streetwear brand', 'curated caps Ghana']}
+      breadcrumbs={[
+        { name: 'Home', url: '/' },
+        { name: 'About ValyrianCrown', url: '/about' },
+      ]}
+    />
     <div className="space-y-20 sm:space-y-28 pb-20">
       {/* Hero Header */}
       <section className="pt-14 sm:pt-20 pb-8 text-center max-w-4xl mx-auto px-4 sm:px-6 space-y-4">
@@ -28,14 +39,22 @@ export const About: React.FC = () => {
               <div className="rounded-[1px] overflow-hidden bg-[#F5F5F3] border border-[#EAEAEA] aspect-[4/5] p-4 flex items-center justify-center">
                 <img
                   src="/images/products/cap-1.jpg"
-                  alt="ValyrianCrown Cap"
+                  alt="Pastel pink embroidered ValyrianCrown dad cap"
+                  width="800"
+                  height="800"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-contain hover:scale-105 transition-transform duration-500"
                 />
               </div>
               <div className="rounded-[1px] overflow-hidden bg-white border border-[#EAEAEA] aspect-square p-4 flex items-center justify-center">
                 <img
                   src="/images/products/cap-14.jpg"
-                  alt="ValyrianCrown Cap"
+                  alt="Navy cap with metallic gold embroidery"
+                  width="800"
+                  height="800"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-contain hover:scale-105 transition-transform duration-500"
                 />
               </div>
@@ -45,14 +64,22 @@ export const About: React.FC = () => {
               <div className="rounded-[1px] overflow-hidden bg-white border border-[#EAEAEA] aspect-square p-4 flex items-center justify-center">
                 <img
                   src="/images/products/cap-4.jpg"
-                  alt="ValyrianCrown Cap"
+                  alt="Olive green C monogram twill cap"
+                  width="800"
+                  height="800"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-contain hover:scale-105 transition-transform duration-500"
                 />
               </div>
               <div className="rounded-[1px] overflow-hidden bg-[#F5F5F3] border border-[#EAEAEA] aspect-[4/5] p-4 flex items-center justify-center">
                 <img
                   src="/images/products/cap-20.jpg"
-                  alt="ValyrianCrown Cap"
+                  alt="Charcoal mineral-washed distressed cap"
+                  width="800"
+                  height="800"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-contain hover:scale-105 transition-transform duration-500"
                 />
               </div>
@@ -166,5 +193,6 @@ export const About: React.FC = () => {
         </div>
       </section>
     </div>
+    </>
   );
 };
