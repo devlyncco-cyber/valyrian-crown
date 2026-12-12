@@ -24,6 +24,71 @@ interface SeoProps {
 const siteUrl = (import.meta.env.VITE_SITE_URL || 'https://valyriancrown.com').replace(/\/+$/, '');
 const defaultImage = `${siteUrl}/images/brand/og-cover.jpg`;
 
+export const SEO_KEYWORDS = [
+  'ValyrianCrown',
+  'caps in Ghana',
+  'fashion caps Ghana',
+  'Ghana caps',
+  'streetwear caps Ghana',
+  'premium caps Ghana',
+  'baseball caps Ghana',
+  'dad caps Ghana',
+  'trucker caps Ghana',
+  'snapback caps Ghana',
+  'adjustable caps Ghana',
+  'branded caps Ghana',
+  'Ghana headwear',
+  'fashion headwear Ghana',
+  'streetwear headwear',
+  'designer caps Ghana',
+  'original caps Ghana',
+  'stylish caps Ghana',
+  "men's caps Ghana",
+  "women's caps Ghana",
+  'unisex caps Ghana',
+  'everyday caps',
+  'casual caps',
+  'embroidered caps',
+  '3D embroidered caps',
+  'monogram caps',
+  'twill caps',
+  'corduroy caps',
+  'vintage caps',
+  'washed caps',
+  'minimalist caps',
+  'athletic caps',
+  'varsity caps',
+  'statement caps',
+  'streetwear accessories Ghana',
+  'premium headwear Ghana',
+  'cap shop Ghana',
+  'buy caps Ghana',
+  'online cap shop Ghana',
+  'caps for men Ghana',
+  'caps for women Ghana',
+  'custom look caps Ghana',
+  'Ghana fashion accessories',
+  'Accra caps',
+  'Accra cap shop',
+  'Accra streetwear',
+  'Accra fashion headwear',
+  'Ghana streetwear brand',
+  'Ghana fashion brand',
+  'Ghana clothing accessories',
+  'delivery caps Ghana',
+  'nationwide cap delivery Ghana',
+  'WhatsApp cap orders Ghana',
+  'affordable premium caps Ghana',
+  'contemporary caps Ghana',
+  'limited edition caps Ghana',
+  'new arrival caps Ghana',
+  'featured cap collection Ghana',
+  'authentic caps Ghana',
+  'quality caps Ghana',
+  'Ghana made style',
+  'Wear the Crown',
+];
+
 export const getSeoSiteUrl = () => siteUrl;
 
 const setMeta = (attribute: 'name' | 'property', key: string, content: string) => {
@@ -54,7 +119,7 @@ export const Seo: React.FC<SeoProps> = ({
   title,
   description,
   canonicalPath,
-  keywords = [],
+  keywords = SEO_KEYWORDS,
   image = defaultImage,
   imageAlt = title,
   imageWidth = image === defaultImage ? 1200 : undefined,
@@ -68,7 +133,7 @@ export const Seo: React.FC<SeoProps> = ({
   const path = normalizePath(canonicalPath || window.location.pathname);
   const canonicalUrl = `${siteUrl}${path}`;
   const imageUrl = image.startsWith('http') ? image : `${siteUrl}${image.startsWith('/') ? '' : '/'}${image}`;
-  const keywordContent = keywords.join(', ');
+  const keywordContent = Array.from(new Set([...keywords, ...SEO_KEYWORDS])).join(', ');
   const graph: Record<string, unknown>[] = [
     {
       '@type': 'WebPage',
