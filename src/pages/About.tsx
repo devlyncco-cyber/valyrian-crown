@@ -26,7 +26,7 @@ export const About: React.FC = () => {
           More Than Just A Cap.
         </h1>
         <p className="text-xs sm:text-sm text-[#777777] max-w-xl mx-auto leading-relaxed">
-          ValyrianCrown represents confidence, presence, and personal expression. Wear the Crown. Own Your Style.
+          valyriancrown. represents confidence, presence, and personal expression. Wear the Crown. Own Your Style.
         </p>
       </section>
 
@@ -98,10 +98,10 @@ export const About: React.FC = () => {
 
             <div className="text-[#777777] space-y-4 text-xs sm:text-sm leading-relaxed">
               <p className="text-[#111111] font-normal">
-                ValyrianCrown is more than a headwear brand; it's a statement of identity, confidence, and personal style.
+                valyriancrown. is more than a headwear brand; it's a statement of identity, confidence, and personal style.
               </p>
               <p>
-                We bring together style, comfort, and individuality through carefully selected caps designed to complement your everyday look. Whether you're keeping it casual or making a statement, ValyrianCrown gives you a reason to wear your confidence.
+                We bring together style, comfort, and individuality through carefully selected caps designed to complement your everyday look. Whether you're keeping it casual or making a statement, valyriancrown. gives you a reason to wear your confidence.
               </p>
               <p>
                 From timeless collegiate script and vintage mineral-washed textures to sharp minimalist studio silhouettes, every piece in our collection is curated with meticulous attention to detail, silhouette balance, and tactile comfort.
@@ -113,7 +113,7 @@ export const About: React.FC = () => {
                 "Wear Power. Confidence starts at the crown."
               </p>
               <p className="text-[11px] uppercase tracking-widest text-[#777777] mt-1.5">
-                — ValyrianCrown Studio
+                — valyriancrown. Studio
               </p>
             </div>
 
